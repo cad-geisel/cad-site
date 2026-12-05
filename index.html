@@ -2,497 +2,535 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Conversations About Death · Geisel</title>
 
 <!-- ============================================================= -->
-<!--  EDITING THIS SITE — read me first                            -->
-<!--                                                                -->
-<!--  This whole website is ONE file. To change what people see,   -->
-<!--  you only edit the text inside the sections marked EDIT HERE.  -->
-<!--  You never need to touch anything else.                        -->
-<!--                                                                -->
-<!--  The EDIT HERE zones, in order down the file:                  -->
-<!--    - WHY WE MEET — the blurb on the home page                  -->
-<!--    1. RESOURCES  — the books / articles / film / podcast list  -->
-<!--    2. EVENTS     — upcoming plus the past-sessions archive     -->
-<!--    3. CONNECT FORM — the Google Form link (near the bottom)  -->
-<!--                                                                -->
-<!--  To publish edits on GitHub Pages: open this file on           -->
-<!--  github.com, click the pencil icon, change the text, and       -->
-<!--  click "Commit changes". The live site updates in ~1 minute.   -->
+<!--  SECOND DESIGN (editorial). Your live site is the other file. -->
+<!--  Same EDIT HERE approach: look for the EDIT HERE markers.     -->
 <!-- ============================================================= -->
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
 
 <style>
-  :root {
-    --indigo:#26314D; --dusk:#4A5578; --paper:#F6F4EF; --ember:#C08561;
-    --ink:#1C2033; --line:#D9D4C9; --paper-dim:#ECE8DF;
-    --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,-apple-system,sans-serif;
+  :root{
+    --ink-indigo:#1C2440;
+    --twilight:#3A4A6B;
+    --paper:#F4F1EA;
+    --paper-deep:#EAE5D9;
+    --amber:#C98A5E;
+    --ink:#1A1D28;
+    --ink-soft:#4A4E5C;
+    --rule:#D8D2C4;
+    --paper-dim:#8A8577;
+    --display:"Fraunces",Georgia,serif;
+    --read:"Newsreader",Georgia,serif;
+    --chrome:"Inter",system-ui,-apple-system,sans-serif;
+    --measure:62ch;
   }
   *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
-       font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+  html,body{overflow-x:clip;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--read);
+    font-size:19px;line-height:1.65;-webkit-font-smoothing:antialiased;
+    padding-top:env(safe-area-inset-top,0);}
   a{color:inherit;}
-  html,body{overflow-x:hidden;}
-  .wrap{max-width:840px;margin:0 auto;padding:0 28px;}
-  @media (max-width:640px){ .wrap{padding:0 22px;} }
+  .col{width:100%;max-width:720px;margin:0 auto;padding:0 28px;}
+  .measure{max-width:var(--measure);}
 
-  header{background:#1A2338;color:var(--paper);border-bottom:1px solid rgba(192,133,97,.28);box-shadow:0 6px 20px rgba(12,16,28,.35);position:relative;z-index:20;}
-  .topbar{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:14px 24px;padding:26px 0 24px;}
-  .brand{font-family:var(--serif);font-weight:500;font-size:27px;letter-spacing:.1px;color:var(--paper);text-decoration:none;line-height:1.12;cursor:pointer;}
-  .brand span{display:block;font-family:var(--sans);font-size:13px;font-weight:400;color:#A9B0C4;letter-spacing:.3px;margin-top:5px;}
-  nav{display:flex;gap:26px;}
-  nav a{text-decoration:none;color:#C3C8D6;font-size:15px;padding-bottom:4px;border-bottom:1.5px solid transparent;transition:color .18s ease,border-color .18s ease;cursor:pointer;}
-  nav a:hover{color:var(--paper);}
-  nav a.active{color:var(--paper);border-color:var(--ember);}
+  /* ---------- fixed chrome nav ---------- */
+  .chrome{position:fixed;top:env(safe-area-inset-top,0);left:0;right:0;z-index:40;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 28px;font-family:var(--chrome);
+    background:transparent;transition:background .3s ease,border-color .3s ease;
+    border-bottom:1px solid transparent;}
+  .chrome.docked{background:rgba(28,36,64,.92);backdrop-filter:blur(10px);border-bottom-color:rgba(201,138,94,.3);}
+  .chrome .mark{font-family:var(--display);font-weight:500;font-size:17px;color:var(--paper);
+    letter-spacing:.2px;text-decoration:none;opacity:0;transition:opacity .3s ease;}
+  .chrome.docked .mark{opacity:1;}
+  .chrome nav{display:flex;gap:22px;}
+  .chrome nav a{color:#D5D8E2;font-size:14.5px;text-decoration:none;padding-bottom:3px;
+    border-bottom:1.5px solid transparent;transition:color .18s,border-color .18s;cursor:pointer;}
+  .chrome nav a:hover{color:#fff;}
+  .chrome nav a.active{color:#fff;border-color:var(--amber);}
 
-  .hero{position:relative;overflow:hidden;color:var(--paper);
-        background:var(--sky,#2A3654);padding:96px 0 120px;}
-  .hero .horizon-svg{position:absolute;left:0;bottom:0;width:100%;height:56%;z-index:1;pointer-events:none;}
-  .hero .horizon{fill:none;stroke:var(--ember);stroke-width:2.4;stroke-linecap:round;
-    stroke-dasharray:2600;stroke-dashoffset:2600;opacity:.85;}
-  .hero .inner{position:relative;z-index:3;}
-  .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,6.2vw,58px);line-height:1.08;letter-spacing:-.5px;margin:0 0 22px;max-width:15ch;}
-  .hero p{font-size:18px;color:#D8DBE4;max-width:52ch;margin:0 0 30px;line-height:1.65;}
+  /* ---------- hero: the threshold ---------- */
+  .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;
+    justify-content:flex-end;overflow:hidden;color:var(--paper);
+    padding:0 0 9vh;}
+  .hero__sky{position:absolute;inset:0;z-index:0;will-change:transform;
+    background:linear-gradient(180deg,#10162B 0%,#1C2440 34%,#33406180 100%);}
+  .hero__sky svg{position:absolute;inset:0;width:100%;height:100%;}
+  /* self-drawing horizon line: starts hidden, drawn by scroll via --draw */
+  #horizon{stroke-dasharray:2600;stroke-dashoffset:var(--draw,2600);}
+  /* dawn warms up once on load */
+  #dawnGlow{opacity:0;animation:dawnrise 2.8s ease-out .2s forwards;}
+  #sun{opacity:0;transform:translateY(40px);transform-origin:center;
+    animation:sunrise 3s ease-out .5s forwards;}
+  @keyframes dawnrise{from{opacity:0;}to{opacity:1;}}
+  @keyframes sunrise{from{opacity:0;transform:translateY(40px);}to{opacity:.5;transform:translateY(0);}}
+  .hero__content{will-change:transform,opacity;}
+  .hero__veil{position:absolute;inset:0;z-index:1;
+    background:linear-gradient(180deg,rgba(16,22,43,.1) 0%,rgba(16,22,43,0) 40%,rgba(16,22,43,.55) 100%);}
+  .hero__content{position:relative;z-index:2;}
+  .hero h1{font-family:var(--display);font-weight:300;
+    font-size:clamp(44px,10vw,112px);line-height:.98;letter-spacing:-.02em;
+    margin:0 0 .5em;max-width:11ch;}
+  .hero h1 em{font-style:italic;font-weight:400;}
+  .hero__lede{font-family:var(--read);font-size:clamp(18px,2.4vw,22px);
+    line-height:1.55;color:#DCDEE6;max-width:46ch;margin:0 0 2em;font-weight:400;}
+  .hero__cta{display:flex;gap:14px;flex-wrap:wrap;font-family:var(--chrome);}
+  .btn{display:inline-block;font-size:15px;font-weight:500;padding:14px 26px;
+    text-decoration:none;cursor:pointer;border:1px solid transparent;transition:all .2s ease;}
+  .btn-amber{background:var(--amber);color:#211106;}
+  .btn-amber:hover{background:#d79b70;}
+  .btn-line{border-color:rgba(255,255,255,.45);color:var(--paper);}
+  .btn-line:hover{border-color:#fff;background:rgba(255,255,255,.06);}
+  .hero__scroll{position:absolute;left:50%;bottom:3vh;transform:translateX(-50%);z-index:2;
+    font-family:var(--chrome);font-size:12px;letter-spacing:.14em;color:#AEB4C6;
+    text-transform:uppercase;opacity:.8;animation:breathe 3.4s ease-in-out infinite;}
+  @keyframes breathe{0%,100%{opacity:.35;transform:translate(-50%,0);}50%{opacity:.85;transform:translate(-50%,5px);}}
 
-  .btn{display:inline-block;font-family:var(--sans);font-size:15px;font-weight:500;padding:12px 22px;border-radius:2px;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease;}
-  .btn-ember{background:var(--ember);color:#241206;}
-  .btn-ember:hover{background:#cf9573;transform:translateY(-1px);}
-  .btn-ghost{background:transparent;color:var(--paper);border-color:rgba(255,255,255,.4);margin-left:10px;}
-  .btn-ghost:hover{border-color:var(--paper);}
-
-  /* home-only intro strip below the hero — gives scroll room so the
-     horizon can draw, and a gentle lead-in to the three sections */
-  .home-intro{background:var(--paper);padding:110px 0 120px;}
-  .home-intro .lead{font-family:var(--serif);font-weight:400;font-size:clamp(22px,3.4vw,30px);line-height:1.4;color:var(--indigo);max-width:24ch;margin:0 0 40px;letter-spacing:-.2px;}
-  .home-intro .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
-  .home-intro .col h4{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.4px;color:var(--ember);margin:0 0 8px;}
-  .home-intro .col p{margin:0 0 14px;color:#4c4f5e;font-size:15px;line-height:1.55;}
-  .home-intro .col a{color:var(--indigo);font-size:15px;font-weight:500;text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px;transition:border-color .18s ease;}
-  .home-intro .col a:hover{border-color:var(--indigo);}
-  @media (max-width:640px){.home-intro .cols{grid-template-columns:1fr;gap:26px;}}
-  .home-about{margin-top:64px;padding-top:44px;border-top:1px solid var(--line);}
-  .home-about h3{font-family:var(--serif);font-weight:500;font-size:22px;color:var(--indigo);margin:0 0 12px;}
-  .home-about p{color:#43465a;max-width:62ch;margin:0 0 14px;font-size:16.5px;line-height:1.6;}
-
-  main{padding:64px 0 90px;}
+  /* ---------- editorial body ---------- */
+  main{position:relative;z-index:2;background:var(--paper);}
   .page{display:none;}
   .page.active{display:block;}
-  h2.section{font-family:var(--serif);font-weight:500;font-size:30px;letter-spacing:-.3px;margin:0 0 8px;color:var(--indigo);}
-  .lede{color:var(--dusk);font-size:17px;max-width:58ch;margin:0 0 40px;}
+  section.band{padding:12vh 0;}
+  section.band + section.band{padding-top:0;}
+  /* inner pages (not home) start below the fixed nav bar */
+  #page-events .band:first-child,
+  #page-resources .band:first-child,
+  #page-connect .band:first-child{padding-top:calc(72px + env(safe-area-inset-top,0));}
 
-  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease;}
-  .reveal.in{opacity:1;transform:none;}
+  .kicker{font-family:var(--chrome);font-size:13px;letter-spacing:.02em;color:var(--amber);
+    margin:0 0 14px;font-weight:500;}
+  h2{font-family:var(--display);font-weight:400;font-size:clamp(30px,5vw,44px);
+    line-height:1.08;letter-spacing:-.015em;margin:0 0 .6em;color:var(--ink-indigo);}
+  .body-copy p{font-family:var(--read);font-size:19px;line-height:1.7;color:var(--ink);margin:0 0 1.2em;}
+  .body-copy p:last-child{margin-bottom:0;}
 
-  .res-group{margin-bottom:56px;}
-  .res-group>.group-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;
-    padding-bottom:12px;margin-bottom:6px;border-bottom:2px solid var(--indigo);}
-  .res-group>.group-head h3{font-family:var(--serif);font-size:24px;font-weight:500;color:var(--indigo);margin:0;letter-spacing:-.2px;}
-  .res-group>.group-head .kind-note{color:var(--dusk);font-size:14px;margin:0;text-align:right;max-width:32ch;}
+  .rule{height:1px;background:var(--rule);border:0;margin:0;}
+  .rule-amber{width:64px;height:2px;background:var(--amber);border:0;margin:0 0 30px;}
+
+  .pullquote{font-family:var(--display);font-weight:300;font-style:italic;
+    font-size:clamp(26px,4.4vw,38px);line-height:1.25;color:var(--twilight);
+    max-width:20ch;margin:9vh auto;text-align:center;letter-spacing:-.01em;}
+
+  /* home triptych */
+  .doors{display:grid;grid-template-columns:1fr;gap:0;margin-top:7vh;border-top:1px solid var(--rule);}
+  .door{display:block;text-decoration:none;color:inherit;padding:30px 0;
+    border-bottom:1px solid var(--rule);transition:padding-left .22s ease,background .22s ease;}
+  .door:hover{padding-left:14px;}
+  .door h3{font-family:var(--display);font-weight:400;font-size:26px;margin:0 0 6px;color:var(--ink-indigo);}
+  .door p{font-family:var(--read);font-size:17px;color:var(--ink-soft);margin:0;max-width:52ch;}
+  .door .go{font-family:var(--chrome);font-size:14px;color:var(--amber);margin-top:10px;display:inline-block;}
+
+  /* resources */
+  .rgroup{margin:0 0 7vh;}
+  .rgroup__head{display:flex;align-items:baseline;gap:16px;margin-bottom:8px;}
+  .rgroup__head h3{font-family:var(--display);font-weight:500;font-size:26px;color:var(--ink-indigo);margin:0;}
+  .rgroup__head .note{font-family:var(--read);font-style:italic;font-size:16px;color:var(--paper-dim);margin:0;}
+  .rgroup__rule{height:2px;background:var(--ink-indigo);border:0;margin:0 0 4px;}
+  .item{display:block;text-decoration:none;color:inherit;padding:20px 0;border-bottom:1px solid var(--rule);transition:padding-left .2s ease;}
+  .item:hover{padding-left:10px;}
+  .item h4{font-family:var(--display);font-weight:400;font-size:21px;margin:0 0 3px;color:var(--ink);}
+  .item:hover h4{color:var(--ink-indigo);}
+  .item .by{font-family:var(--chrome);font-size:13.5px;color:var(--amber);margin:0 0 6px;}
+  .item .desc{font-family:var(--read);font-size:16.5px;color:var(--ink-soft);margin:0;line-height:1.5;}
+
+  /* events */
+  .ev{padding:26px 0;border-bottom:1px solid var(--rule);}
+  .ev:first-of-type{border-top:1px solid var(--rule);}
+  .ev__date{font-family:var(--chrome);font-size:13px;color:var(--amber);margin:0 0 6px;}
+  .ev h4{font-family:var(--display);font-weight:400;font-size:23px;margin:0 0 4px;color:var(--ink-indigo);}
+  .ev .who{font-family:var(--read);font-style:italic;font-size:17px;color:var(--ink-soft);margin:0 0 8px;}
+  .ev p{font-family:var(--read);font-size:17px;color:var(--ink);margin:0 0 14px;line-height:1.6;}
+  .ev .rsvp{font-family:var(--chrome);font-size:14px;font-weight:500;padding:9px 18px;
+    border:1px solid var(--ink-indigo);color:var(--ink-indigo);text-decoration:none;display:inline-block;transition:all .18s;}
+  .ev .rsvp:hover{background:var(--ink-indigo);color:var(--paper);}
+  .subhead{font-family:var(--display);font-weight:500;font-size:24px;color:var(--ink-indigo);
+    margin:9vh 0 6px;padding-bottom:10px;border-bottom:2px solid var(--ink-indigo);}
+  .subhead:first-of-type{margin-top:2vh;}
+  .subhead .q{font-family:var(--read);font-style:italic;font-size:15px;font-weight:400;color:var(--paper-dim);margin-left:10px;}
+
+  /* embed */
+  .embed{margin-top:6vh;background:var(--paper-deep);border:1px solid var(--rule);padding:30px;}
+  .embed h3{font-family:var(--display);font-weight:500;font-size:21px;color:var(--ink-indigo);margin:0 0 6px;}
+  .embed p{font-family:var(--read);font-size:16.5px;color:var(--ink-soft);margin:0 0 18px;}
+  .embed iframe{width:100%;border:0;background:#fff;}
+
+  footer{background:var(--ink-indigo);color:#AEB4C6;font-family:var(--chrome);font-size:14px;
+    padding:40px 0 calc(40px + env(safe-area-inset-bottom,0));}
+  footer .col{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+  footer a{color:#D5D8E2;}
+
   @media (max-width:560px){
-    .res-group>.group-head{flex-direction:column;gap:4px;}
-    .res-group>.group-head .kind-note{text-align:left;}
-  }
-  .res{display:block;text-decoration:none;padding:20px 0;border-top:1px solid var(--line);transition:padding-left .2s ease;}
-  .res:last-child{border-bottom:1px solid var(--line);}
-  .res:hover{padding-left:8px;}
-  .res .title{font-family:var(--serif);font-size:20px;font-weight:500;color:var(--ink);margin:0 0 3px;}
-  .res:hover .title{color:var(--indigo);}
-  .res .by{color:var(--dusk);font-size:15px;}
-  .res .desc{color:#4c4f5e;font-size:15px;margin-top:7px;line-height:1.55;}
-
-  .event{display:grid;grid-template-columns:96px 1fr;gap:22px;padding:26px 0;border-top:1px solid var(--line);}
-  .event:last-of-type{border-bottom:1px solid var(--line);}
-  .event .when{line-height:1.1;}
-  .event .when .d{font-family:var(--sans);font-size:32px;font-weight:600;color:var(--indigo);display:block;letter-spacing:-1px;}
-  .event .when .m{font-family:var(--sans);font-size:13.5px;color:var(--dusk);}
-  .event .what h4{font-family:var(--serif);font-size:20px;font-weight:500;margin:0 0 4px;}
-  .event .what .meta{color:var(--dusk);font-size:14.5px;margin:0 0 12px;}
-  .event .what p{margin:0 0 14px;color:#4c4f5e;font-size:15px;}
-  .rsvp-btn{display:inline-block;font-size:14px;font-weight:500;padding:8px 16px;border:1px solid var(--indigo);border-radius:2px;color:var(--indigo);text-decoration:none;transition:background .18s ease,color .18s ease;}
-  .rsvp-btn:hover{background:var(--indigo);color:var(--paper);}
-
-  .events-sub{font-family:var(--serif);font-size:22px;font-weight:500;color:var(--indigo);
-    margin:56px 0 4px;padding-bottom:10px;border-bottom:2px solid var(--indigo);}
-  .events-sub:first-of-type{margin-top:8px;}
-  .events-sub .note{font-family:var(--sans);font-size:14px;font-weight:400;color:var(--dusk);margin-left:10px;}
-  .past{display:grid;grid-template-columns:96px 1fr;gap:22px;padding:22px 0;border-top:1px solid var(--line);}
-  .past:last-child{border-bottom:1px solid var(--line);}
-  .past .when{line-height:1.15;}
-  .past .when .d{font-family:var(--sans);font-size:15px;font-weight:600;color:var(--dusk);display:block;}
-  .past .when .y{font-family:var(--sans);font-size:13px;color:var(--dusk);opacity:.75;}
-  .past .what h4{font-family:var(--serif);font-size:18px;font-weight:500;margin:0 0 4px;color:var(--ink);}
-  .past .what .who{font-size:14.5px;color:var(--ember);font-weight:500;margin:0 0 7px;}
-  .past .what p{margin:0;color:#4c4f5e;font-size:15px;line-height:1.55;}
-
-  .embed-frame{margin-top:34px;background:var(--paper-dim);border:1px solid var(--line);border-radius:3px;padding:30px;}
-  .embed-frame h3{font-family:var(--serif);font-weight:500;font-size:21px;margin:0 0 6px;color:var(--indigo);}
-  .embed-frame p{color:var(--dusk);font-size:15px;margin:0 0 18px;}
-  .embed-frame iframe{width:100%;border:0;border-radius:2px;background:#fff;}
-
-
-  footer{background:var(--indigo);color:#A9B0C4;font-size:14px;padding:34px 0;}
-  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;}
-  footer a{color:#C3C8D6;}
-
-  @media (max-width:640px){
-    .topbar{padding:22px 0 20px;gap:16px;}
-    .brand{font-size:22px;}
-    .brand span{font-size:12px;margin-top:4px;}
-    nav{gap:22px;flex-wrap:wrap;}
-    .hero{padding:52px 0 68px;}
-    .hero p{font-size:17px;}
-    .btn{display:inline-block;}
-    .btn-ghost{margin-left:0;margin-top:12px;}
-    .event{grid-template-columns:64px 1fr;gap:14px;}
-    .res:hover{padding-left:0;}
-    .embed-frame{padding:22px 18px;}
-    main{padding:48px 0 72px;}
-    .home-intro{padding:72px 0 80px;}
-  }
-  @media (max-width:400px){
-    .brand{font-size:20px;}
-    nav{gap:18px;}
-    nav a{font-size:14px;}
+    body{font-size:18px;}
+    .col{padding:0 22px;}
+    .chrome{padding:14px 22px;}
+    .chrome nav{gap:16px;}
+    .chrome nav a{font-size:13.5px;}
+    .chrome .mark{display:none;}
+    .btn{display:block;text-align:center;}
+    .rgroup__head{flex-direction:column;gap:2px;}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto;}
-    .reveal{opacity:1;transform:none;transition:none;}
-    .hero .horizon{stroke-dashoffset:0;transition:none;}
+    .hero__scroll{animation:none;}
+    [data-fade]{opacity:1!important;transform:none!important;}
+    [data-reveal]{opacity:1!important;transform:none!important;}
+    #dawnGlow,#sun{animation:none!important;opacity:1!important;transform:none!important;}
+    #horizon{stroke-dashoffset:0!important;}
   }
+
+  /* one orchestrated reveal on load, hero only */
+  [data-fade]{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease;}
+  [data-fade].in{opacity:1;transform:none;}
+
+  /* section reveal: each editorial block rises in once as it enters view */
+  [data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;}
+  [data-reveal].in{opacity:1;transform:none;}
 </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap topbar">
-    <a class="brand" data-nav href="#/">Conversations About Death<span>A student organization at Geisel School of Medicine</span></a>
-    <nav>
-      <a data-nav href="#/events">Events</a>
-      <a data-nav href="#/resources">Resources</a>
-      <a data-nav href="#/connect">Connect</a>
-    </nav>
-  </div>
-</header>
+<div class="chrome" id="chrome">
+  <a class="mark" data-nav href="#/">Conversations About Death</a>
+  <nav>
+    <a data-nav href="#/events">Events</a>
+    <a data-nav href="#/resources">Resources</a>
+    <a data-nav href="#/connect">Connect</a>
+  </nav>
+</div>
 
+<!-- ================= HERO ================= -->
 <section class="hero" id="hero">
-  <svg class="horizon-svg" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
-    <path class="horizon" id="horizonPath"
-      d="M0,250 C180,232 320,270 500,258 C700,244 840,214 1030,230 C1110,237 1165,244 1200,240"/>
-  </svg>
-  <div class="wrap inner">
-    <h1>Where do you draw the line?</h1>
-    <p>Conversations About Death is a student group at Geisel. We meet to talk plainly about dying, grief, and loss, drawing on medicine but also on literature, personal experience, and the humanities. Each session is a physician, a chaplain, a film, or a question worth sitting with.</p>
-    <a class="btn btn-ember" data-nav href="#/events">See upcoming events</a>
-    <a class="btn btn-ghost" data-nav href="#/resources">Explore resources</a>
+  <div class="hero__sky" data-sky>
+    <svg viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <radialGradient id="dawn" cx="28%" cy="82%" r="75%">
+          <stop offset="0%" stop-color="#C98A5E" stop-opacity="0.55"/>
+          <stop offset="34%" stop-color="#7A5A6B" stop-opacity="0.32"/>
+          <stop offset="70%" stop-color="#1C2440" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2A3556"/>
+          <stop offset="100%" stop-color="#121A33"/>
+        </linearGradient>
+      </defs>
+      <rect width="1200" height="900" fill="url(#dawn)" id="dawnGlow"/>
+      <rect y="560" width="1200" height="340" fill="url(#water)" opacity="0.6"/>
+      <circle cx="336" cy="300" r="46" fill="#E8B98C" fill-opacity="0.5" id="sun"/>
+      <g stroke="#C98A5E" stroke-opacity="0.18" fill="none">
+        <path d="M0,660 C260,650 560,672 820,660 C1010,651 1110,664 1200,658"/>
+        <path d="M0,712 C320,702 540,724 800,712 C1000,703 1120,716 1200,710"/>
+      </g>
+      <!-- the horizon line that draws itself as the hero scrolls -->
+      <path id="horizon" d="M0,610 C300,598 520,624 760,612 C960,602 1080,616 1200,610"
+        stroke="#E3A775" stroke-width="2.5" stroke-linecap="round" fill="none" stroke-opacity="0.9"/>
+    </svg>
   </div>
-</section>
-
-<!-- Home-only intro strip. Optional to edit; mirrors the three sections. -->
-<section class="home-intro" id="home-intro">
-  <div class="wrap">
-    <p class="lead">Death touches every life and every career in medicine. Better to think hard about it now, together, than to meet it unprepared.</p>
-    <div class="cols">
-      <div class="col">
-        <h4>Gather</h4>
-        <p>Sessions with a guest physician, a chaplain, or a documentary, followed by open discussion. Food when we can.</p>
-        <a data-nav href="#/events">See upcoming events</a>
-      </div>
-      <div class="col">
-        <h4>Read and watch</h4>
-        <p>Books, essays, films, and podcasts on dying, grief, and end of life care, gathered from past sessions.</p>
-        <a data-nav href="#/resources">Explore resources</a>
-      </div>
-      <div class="col">
-        <h4>Reach us</h4>
-        <p>Questions, a topic you want covered, or an interest in helping run a session. Anonymous if you like.</p>
-        <a data-nav href="#/connect">Get in touch</a>
-      </div>
-    </div>
-
-    <!-- ===================================================== -->
-    <!--  EDIT HERE — WHY WE MEET (shows on the home page)     -->
-    <!-- ===================================================== -->
-    <div class="home-about">
-      <h3>Why we meet</h3>
-      <p>Medicine is built to fight death, and that instinct saves lives. But so much of caring for people happens on the other side of the fight: helping patients face loss, decline, and change we cannot reverse, and one day facing our own. Those parts get far less practice.</p>
-      <p>Conversations About Death is where we practice. We look at death through medicine, but also through literature, personal experience, and the humanities. Where do you draw the line between allowing death, hastening it, and causing it? What makes a death a good one? How do we hold grief, our patients' and our own? It is a space to prepare for death both personally and professionally, before either is on the line.</p>
-      <p>Open to all Geisel students, preclinical and clinical. No preparation is required, and you never have to share anything you would rather not.</p>
+  <div class="hero__veil"></div>
+  <div class="hero__content col">
+    <!-- EDIT HERE — HERO -->
+    <h1 data-fade>Where do you <em>draw the line?</em></h1>
+    <p class="hero__lede" data-fade>A student group at Geisel, sitting with dying, grief, and loss through medicine, literature, and honest conversation.</p>
+    <div class="hero__cta" data-fade>
+      <a class="btn btn-amber" data-nav href="#/events">See upcoming events</a>
+      <a class="btn btn-line" data-nav href="#/resources">Explore resources</a>
     </div>
   </div>
+  <div class="hero__scroll">Scroll</div>
 </section>
 
-<main class="wrap">
+<main>
+  <!-- ================= HOME ================= -->
+  <section class="page active" id="page-home">
+    <div class="band">
+      <div class="col">
+        <hr class="rule-amber" data-reveal />
+        <!-- EDIT HERE — WHY WE MEET -->
+        <div class="body-copy measure" data-reveal>
+          <p>Medicine is built to fight death, and that instinct saves lives. But much of caring for people happens on the other side of the fight: helping someone face loss, decline, and change that cannot be reversed, and one day facing our own. Those parts get far less practice.</p>
+          <p>Conversations About Death is where we practice. We look at death through medicine, but also through literature, personal experience, and the humanities. What makes a death a good one? How do we hold grief, our patients' and our own? It is a space to prepare for death both personally and professionally, before either is on the line.</p>
+        </div>
+      </div>
 
-  <section class="page" id="page-resources">
-    <h2 class="section reveal">Resources</h2>
-    <p class="lede reveal">Books, essays, films, and podcasts that have anchored past sessions. A running shelf on dying, grief, and end of life care, from the clinical to the personal and literary. Suggest an addition through the Connect page.</p>
+      <p class="pullquote" data-reveal>We are all going to die. Better to think about it while we can.</p>
 
-    <!-- ===================================================== -->
-    <!--  1. EDIT HERE — RESOURCES                             -->
-    <!--  Copy one <a class="res"> block to add a resource;    -->
-    <!--  delete a block to remove one. Groups: Books /        -->
-    <!--  Articles / Film. (These are PLACEHOLDERS.)           -->
-    <!-- ===================================================== -->
-    <div class="res-group reveal">
-      <div class="group-head"><h3>Books</h3><p class="kind-note">Long-form reading, for when you want to stay a while.</p></div>
-      <a class="res" href="https://us.macmillan.com/books/9781250076229/beingmortal/" target="_blank" rel="noopener">
-        <div class="title">Being Mortal</div><div class="by">Atul Gawande</div>
-        <div class="desc">A surgeon's reckoning with the limits of medicine and what a good death can look like.</div>
-      </a>
-      <a class="res" href="https://www.penguinrandomhouse.com/books/258507/when-breath-becomes-air-by-paul-kalanithi/" target="_blank" rel="noopener">
-        <div class="title">When Breath Becomes Air</div><div class="by">Paul Kalanithi</div>
-        <div class="desc">A neurosurgery resident's memoir, written as he faced his own terminal diagnosis.</div>
-      </a>
-      <a class="res" href="https://www.penguinrandomhouse.com/books/40771/the-year-of-magical-thinking-by-joan-didion/" target="_blank" rel="noopener">
-        <div class="title">The Year of Magical Thinking</div><div class="by">Joan Didion</div>
-        <div class="desc">On grief, and the strange logic the mind reaches for after a sudden loss.</div>
-      </a>
+      <div class="col">
+        <div class="doors" data-reveal>
+          <a class="door" data-nav href="#/events">
+            <h3>Gather</h3>
+            <p>Sessions with a guest physician, a chaplain, or a documentary, followed by open discussion.</p>
+            <span class="go">Upcoming events</span>
+          </a>
+          <a class="door" data-nav href="#/resources">
+            <h3>Read and watch</h3>
+            <p>Books, essays, films, and podcasts on dying, grief, and end of life care, from past sessions.</p>
+            <span class="go">The shelf</span>
+          </a>
+          <a class="door" data-nav href="#/connect">
+            <h3>Reach us</h3>
+            <p>A question, a topic you want covered, or an interest in helping run a session. Anonymous if you like.</p>
+            <span class="go">Get in touch</span>
+          </a>
+        </div>
+        <p style="font-family:var(--read);font-style:italic;color:var(--paper-dim);font-size:16px;margin-top:40px;">Open to all Geisel students, preclinical and clinical.</p>
+      </div>
     </div>
-    <div class="res-group reveal">
-      <div class="group-head"><h3>Articles and essays</h3><p class="kind-note">Shorter reads for a single sitting.</p></div>
-      <a class="res" href="https://www.newyorker.com/magazine/2010/08/02/letting-go-2" target="_blank" rel="noopener">
-        <div class="title">Letting Go</div><div class="by">Atul Gawande · The New Yorker</div>
-        <div class="desc">What should medicine do when it can't save your life?</div>
-      </a>
-      <a class="res" href="https://www.zocalopublicsquare.org/how-doctors-die/" target="_blank" rel="noopener">
-        <div class="title">How Doctors Die</div><div class="by">Ken Murray · Zócalo Public Square</div>
-        <div class="desc">Why physicians so often choose less aggressive care for themselves.</div>
-      </a>
-    </div>
-    <div class="res-group reveal">
-      <div class="group-head"><h3>Film and video</h3><p class="kind-note">Watch alone, or bring to a meeting.</p></div>
-      <a class="res" href="https://www.netflix.com/title/80210691" target="_blank" rel="noopener">
-        <div class="title">End Game</div><div class="by">Documentary · Netflix · 40 min</div>
-        <div class="desc">Inside a palliative care unit, following patients and families near the end of life.</div>
-      </a>
-      <a class="res" href="https://www.netflix.com/title/80106307" target="_blank" rel="noopener">
-        <div class="title">Extremis</div><div class="by">Documentary · Netflix · 24 min</div>
-        <div class="desc">End of life decisions in an ICU, in real time.</div>
-      </a>
-    </div>
-    <div class="res-group reveal">
-      <div class="group-head"><h3>Podcasts</h3><p class="kind-note">For the walk to the hospital or the drive home.</p></div>
-      <a class="res" href="https://freakonomics.com/podcast/who-gets-to-choose-a-good-death/" target="_blank" rel="noopener">
-        <div class="title">Who Gets to Choose a "Good Death"?</div><div class="by">Freakonomics Radio · 2026</div>
-        <div class="desc">Aid in dying in the US and Canada, the ethics of eligibility, and how far the line should move.</div>
-      </a>
-      <a class="res" href="https://freakonomics.com/podcast/does-death-have-to-be-a-death-sentence/" target="_blank" rel="noopener">
-        <div class="title">Does Death Have to Be a Death Sentence?</div><div class="by">People I (Mostly) Admire · with B.J. Miller</div>
-        <div class="desc">A palliative physician on medicine's instinct to protect a pulse at all costs, and what a better death might look like.</div>
-      </a>
-      <a class="res" href="https://podcasts.apple.com/us/podcast/the-interview-the-doctor-who-helped-me-understand-my/id1200361736?i=1000677162055" target="_blank" rel="noopener">
-        <div class="title">The Doctor Who Helped Me Understand Death</div><div class="by">The Daily · with Dr. Ellen Wiebe</div>
-        <div class="desc">A prominent MAID provider on when it makes sense to help someone die, alongside host Michael Barbaro's own family story.</div>
-      </a>
-      <a class="res" href="https://geripal.org/" target="_blank" rel="noopener">
-        <div class="title">GeriPal</div><div class="by">Ongoing series · UCSF</div>
-        <div class="desc">A geriatrics and palliative medicine podcast for clinicians, with regular episodes on aid in dying, hospice, and hard cases.</div>
-      </a>
-    </div>
-
   </section>
 
+  <!-- ================= EVENTS ================= -->
   <section class="page" id="page-events">
-    <h2 class="section reveal">Events</h2>
-    <p class="lede reveal">Open to all Geisel students, preclinical and clinical. Once you RSVP we share the location and any details for that session.</p>
+    <div class="band"><div class="col">
+      <p class="kicker">Events</p>
+      <h2>Come sit with us.</h2>
+      <div class="body-copy measure"><p>Open to all Geisel students, preclinical and clinical. Once you RSVP we share the location and any details for that session.</p></div>
 
-    <!-- ===================================================== -->
-    <!--  2. EDIT HERE — UPCOMING EVENTS                       -->
-    <!--                                                        -->
-    <!--  To add a real event, copy the TEMPLATE block just    -->
-    <!--  below (it is hidden until you remove the wrapper).   -->
-    <!--  Fill in the date, title, meta line, and description, -->
-    <!--  and paste that session's SignUpGenius link into the  -->
-    <!--  RSVP button's href="...".                            -->
-    <!--                                                        -->
-    <!--  When a session is over, move its block down into the -->
-    <!--  PAST SESSIONS list and delete the RSVP button line.  -->
-    <!-- ===================================================== -->
-    <h3 class="events-sub reveal">Upcoming</h3>
-
-    <!-- TEMPLATE for a real event. To use it: delete the line -->
-    <!-- below that says REMOVE-THIS-LINE-TO-SHOW and the       -->
-    <!-- matching one after </div>, then edit the fields.       -->
-    <!-- REMOVE-THIS-LINE-TO-SHOW
-    <div class="event reveal">
-      <div class="when"><span class="d">14</span><span class="m">October</span></div>
-      <div class="what">
-        <h4>Event title goes here</h4>
-        <div class="meta">6:00 PM · Address shared with RSVP</div>
-        <p>One short paragraph describing the session, the guest, and the questions on the table.</p>
-        <a class="rsvp-btn" href="PASTE-SIGNUPGENIUS-LINK-HERE" target="_blank" rel="noopener">RSVP on SignUpGenius</a>
-      </div>
-    </div>
-    END-REMOVE-THIS-LINE-TO-SHOW -->
-
-    <div class="event reveal">
-      <div class="when"><span class="d">TBA</span><span class="m">Fall 2026</span></div>
-      <div class="what">
+      <!-- EDIT HERE — UPCOMING. To add a real event, copy a .ev block,
+           fill it in, and paste the SignUpGenius link into the RSVP href. -->
+      <h3 class="subhead">Upcoming</h3>
+      <div class="ev">
+        <p class="ev__date">To be announced · Fall 2026</p>
         <h4>Next session to be announced</h4>
-        <div class="meta">Details shared with RSVP</div>
-        <p>We are lining up the next conversation. Check back soon, or use the Connect page to be added to the list and hear about it first. Have a topic or a speaker you would like us to bring in? Tell us there.</p>
+        <p>We are lining up the next conversation. Use Connect to be added to the list and hear about it first, or suggest a topic or speaker.</p>
       </div>
-    </div>
 
-    <!-- ===================================================== -->
-    <!--  PAST SESSIONS (archive, no RSVP). Newest at the top. -->
-    <!--  To archive a finished event, copy one <div class=    -->
-    <!--  "past"> block and fill in the date, title, speaker,  -->
-    <!--  and description.                                     -->
-    <!-- ===================================================== -->
-    <h3 class="events-sub reveal">Past sessions <span class="note">a record of where our conversations have gone</span></h3>
-
-    <div class="past reveal">
-      <div class="when"><span class="d">Jan 14</span><span class="y">2026</span></div>
-      <div class="what">
+      <!-- EDIT HERE — PAST SESSIONS (archive, no RSVP), newest first. -->
+      <h3 class="subhead">Past sessions <span class="q">where our conversations have gone</span></h3>
+      <div class="ev">
+        <p class="ev__date">Jan 14, 2026</p>
         <h4>Where do you draw the line? Medical aid in dying</h4>
         <p class="who">Two physicians who provide MAID in Vermont</p>
         <p>The space between allowing death, hastening it, and causing it. Twelve states have legalized medical aid in dying, VSED is legal, and Canada has legalized euthanasia. Where is the line, is it still healing, and who is eligible?</p>
       </div>
-    </div>
-    <div class="past reveal">
-      <div class="when"><span class="d">Dec 9</span><span class="y">2025</span></div>
-      <div class="what">
+      <div class="ev">
+        <p class="ev__date">Dec 9, 2025</p>
         <h4>Spirituality at the end of life</h4>
         <p class="who">Rev. Kirsty De Pree, Chaplain at DHMC</p>
-        <p>What holds us up when life gets hard? What gives life meaning? How do we support patients across very different beliefs, and how does spirituality shape the way we live, die, and care for others?</p>
+        <p>What holds us up when life gets hard? What gives it meaning? How do we support patients across very different beliefs, and how does spirituality shape the way we live, die, and care for others?</p>
       </div>
-    </div>
-    <div class="past reveal">
-      <div class="when"><span class="d">Nov 12</span><span class="y">2025</span></div>
-      <div class="what">
+      <div class="ev">
+        <p class="ev__date">Nov 12, 2025</p>
         <h4>The grief we carry as doctors</h4>
         <p class="who">Dr. Hannah Reuman, pediatric palliative care</p>
-        <p>A look at the layers of grief physicians experience, and how we can care for ourselves and each other through it.</p>
+        <p>The layers of grief physicians experience, and how we can care for ourselves and each other through it.</p>
       </div>
-    </div>
-    <div class="past reveal">
-      <div class="when"><span class="d">Apr 7</span><span class="y">2025</span></div>
-      <div class="what">
+      <div class="ev">
+        <p class="ev__date">Apr 7, 2025</p>
         <h4>Delivering bad news</h4>
         <p class="who">Dr. Michael Pearl, gynecologic oncologist</p>
         <p>The fine art of breaking hard news and holding difficult conversations with patients and families.</p>
       </div>
-    </div>
-    <div class="past reveal">
-      <div class="when"><span class="d">Mar 18</span><span class="y">2025</span></div>
-      <div class="what">
+      <div class="ev">
+        <p class="ev__date">Mar 18, 2025</p>
         <h4>Film screening: Extremis</h4>
         <p class="who">Documentary and discussion</p>
         <p>A 24-minute film on end of life care and the hard choices patients, families, and doctors face in the ICU. Dinner, then discussion.</p>
       </div>
-    </div>
-    <div class="past reveal">
-      <div class="when"><span class="d">Year end</span><span class="y">2025</span></div>
-      <div class="what">
+      <div class="ev">
+        <p class="ev__date">Year end, 2025</p>
         <h4>Year-end reflection</h4>
         <p class="who">Group discussion</p>
-        <p>Looking back on the year's conversations and what we learned, and setting the topics we want to take on next.</p>
+        <p>Looking back on the year's conversations and what we learned, and setting the topics to take on next.</p>
       </div>
-    </div>
+    </div></div>
   </section>
 
+  <!-- ================= RESOURCES ================= -->
+  <section class="page" id="page-resources">
+    <div class="band"><div class="col">
+      <p class="kicker">Resources</p>
+      <h2>A shelf on dying, grief, and care.</h2>
+      <div class="body-copy measure"><p>Books, essays, films, and podcasts that have anchored past sessions, from the clinical to the personal and literary. Suggest an addition through Connect.</p></div>
+
+      <!-- EDIT HERE — RESOURCES. Copy an .item block to add one. -->
+      <div class="rgroup" style="margin-top:7vh;">
+        <div class="rgroup__head"><h3>Books</h3><p class="note">to stay a while</p></div>
+        <hr class="rgroup__rule" />
+        <a class="item" href="https://us.macmillan.com/books/9781250076229/beingmortal/" target="_blank" rel="noopener">
+          <h4>Being Mortal</h4><p class="by">Atul Gawande</p>
+          <p class="desc">A surgeon's reckoning with the limits of medicine and what a good death can look like.</p>
+        </a>
+        <a class="item" href="https://www.penguinrandomhouse.com/books/258507/when-breath-becomes-air-by-paul-kalanithi/" target="_blank" rel="noopener">
+          <h4>When Breath Becomes Air</h4><p class="by">Paul Kalanithi</p>
+          <p class="desc">A neurosurgery resident's memoir, written as he faced his own terminal diagnosis.</p>
+        </a>
+        <a class="item" href="https://www.penguinrandomhouse.com/books/40771/the-year-of-magical-thinking-by-joan-didion/" target="_blank" rel="noopener">
+          <h4>The Year of Magical Thinking</h4><p class="by">Joan Didion</p>
+          <p class="desc">On grief, and the strange logic the mind reaches for after a sudden loss.</p>
+        </a>
+      </div>
+
+      <div class="rgroup">
+        <div class="rgroup__head"><h3>Articles and essays</h3><p class="note">a single sitting</p></div>
+        <hr class="rgroup__rule" />
+        <a class="item" href="https://www.newyorker.com/magazine/2010/08/02/letting-go-2" target="_blank" rel="noopener">
+          <h4>Letting Go</h4><p class="by">Atul Gawande · The New Yorker</p>
+          <p class="desc">What should medicine do when it can't save your life?</p>
+        </a>
+        <a class="item" href="https://www.zocalopublicsquare.org/how-doctors-die/" target="_blank" rel="noopener">
+          <h4>How Doctors Die</h4><p class="by">Ken Murray · Zócalo Public Square</p>
+          <p class="desc">Why physicians so often choose less aggressive care for themselves.</p>
+        </a>
+      </div>
+
+      <div class="rgroup">
+        <div class="rgroup__head"><h3>Film and video</h3><p class="note">watch alone, or bring to a meeting</p></div>
+        <hr class="rgroup__rule" />
+        <a class="item" href="https://www.netflix.com/title/80210691" target="_blank" rel="noopener">
+          <h4>End Game</h4><p class="by">Documentary · Netflix · 40 min</p>
+          <p class="desc">Inside a palliative care unit, following patients and families near the end of life.</p>
+        </a>
+        <a class="item" href="https://www.netflix.com/title/80106307" target="_blank" rel="noopener">
+          <h4>Extremis</h4><p class="by">Documentary · Netflix · 24 min</p>
+          <p class="desc">End of life decisions in an ICU, in real time.</p>
+        </a>
+      </div>
+
+      <div class="rgroup">
+        <div class="rgroup__head"><h3>Podcasts</h3><p class="note">for the walk or the drive</p></div>
+        <hr class="rgroup__rule" />
+        <a class="item" href="https://freakonomics.com/podcast/who-gets-to-choose-a-good-death/" target="_blank" rel="noopener">
+          <h4>Who Gets to Choose a "Good Death"?</h4><p class="by">Freakonomics Radio · 2026</p>
+          <p class="desc">Aid in dying in the US and Canada, the ethics of eligibility, and how far the line should move.</p>
+        </a>
+        <a class="item" href="https://freakonomics.com/podcast/does-death-have-to-be-a-death-sentence/" target="_blank" rel="noopener">
+          <h4>Does Death Have to Be a Death Sentence?</h4><p class="by">People I (Mostly) Admire · with B.J. Miller</p>
+          <p class="desc">A palliative physician on medicine's instinct to protect a pulse at all costs, and what a better death might look like.</p>
+        </a>
+        <a class="item" href="https://podcasts.apple.com/us/podcast/the-interview-the-doctor-who-helped-me-understand-my/id1200361736?i=1000677162055" target="_blank" rel="noopener">
+          <h4>The Doctor Who Helped Me Understand Death</h4><p class="by">The Daily · with Dr. Ellen Wiebe</p>
+          <p class="desc">A prominent MAID provider on when it makes sense to help someone die, alongside a host's own family story.</p>
+        </a>
+        <a class="item" href="https://geripal.org/" target="_blank" rel="noopener">
+          <h4>GeriPal</h4><p class="by">Ongoing series · UCSF</p>
+          <p class="desc">A geriatrics and palliative medicine podcast for clinicians, with regular episodes on aid in dying, hospice, and hard cases.</p>
+        </a>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- ================= CONNECT ================= -->
   <section class="page" id="page-connect">
-    <h2 class="section reveal">Connect</h2>
-    <p class="lede reveal">Have a question, a resource to suggest, or want to help run a session? Send it here. We read everything.</p>
-    <div class="embed-frame reveal">
-      <h3>Questions, feedback, and suggestions</h3>
-      <p>Anonymous if you like. Ask us anything, or tell us what would make this space better.</p>
-      <div id="connect-embed"></div>
-    </div>
+    <div class="band"><div class="col">
+      <p class="kicker">Connect</p>
+      <h2>Tell us what you're thinking.</h2>
+      <div class="body-copy measure"><p>A question, a resource to suggest, or an interest in helping run a session. We read everything.</p></div>
+      <div class="embed">
+        <h3>Questions, feedback, and suggestions</h3>
+        <p>Anonymous if you like. Ask us anything, or tell us what would make this space better.</p>
+        <!-- EDIT HERE — CONNECT FORM: paste the Google Form embed src below (ends in /viewform?embedded=true). -->
+        <div id="connect-embed"></div>
+      </div>
+    </div></div>
   </section>
-
 </main>
 
 <footer>
-  <div class="wrap">
+  <div class="col">
     <span>Conversations About Death · Geisel School of Medicine at Dartmouth</span>
     <span><a data-nav href="#/connect">Get in touch</a></span>
   </div>
 </footer>
 
 <script>
-  /* ===========================================================
-     3. EDIT HERE — CONNECT FORM LINK
-     Paste the EMBED link of your Connect (questions/feedback)
-     Google Form between the quotes below.
-
-     In Google Forms: Send -> the < > (embed) tab -> copy the URL
-     inside src="..." (it ends in /viewform?embedded=true).
-
-     Leave it blank ("") to show a friendly "not set up yet" note.
-
-     Note: event RSVPs are NOT set here. Each event's RSVP button
-     links straight to that session's SignUpGenius page, pasted
-     into the event block up in the EVENTS section.
-     =========================================================== */
-  const CONNECT_FORM_URL = "";
-  /* ================= end CONNECT FORM LINK ================== */
-
-
-  /* ---- below this line: no editing needed ---- */
+  // ---- EDIT HERE — CONNECT FORM LINK ----
+  var CONNECT_FORM_URL = "";
+  // ---------------------------------------
 
   (function(){
     var slot=document.getElementById('connect-embed');
     if(CONNECT_FORM_URL && CONNECT_FORM_URL.trim()){
       slot.innerHTML='<iframe src="'+CONNECT_FORM_URL+'" height="720" title="Questions and feedback form">Loading...</iframe>';
     } else {
-      slot.innerHTML='<p style="margin:0;color:#4A5578;">This form isn\'t set up yet. A site editor can add it. See the CONNECT FORM LINK note in the page source.</p>';
+      slot.innerHTML='<p style="margin:0;font-family:var(--read);color:#8A8577;">This form isn\'t set up yet. A site editor can add it in the page source.</p>';
     }
   })();
 
-  var pages={resources:'page-resources',events:'page-events',connect:'page-connect'};
-  var hero=document.getElementById('hero'), mainEl=document.querySelector('main');
-  var homeIntro=document.getElementById('home-intro');
-  function runReveals(){
-    document.querySelectorAll('.page.active .reveal').forEach(function(el,i){
-      setTimeout(function(){el.classList.add('in');}, Math.min(i*70,420));
-    });
-  }
+  // hash router
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var pages={home:'page-home',events:'page-events',resources:'page-resources',connect:'page-connect'};
+  var heroEl=document.getElementById('hero');
+  var sky=document.querySelector('[data-sky]');
+  var heroContent=document.querySelector('.hero__content');
+  var horizon=document.getElementById('horizon');
+  var dawnGlow=document.getElementById('dawnGlow');
+  var HDASH=2600;
+
   function route(){
     var key=(location.hash.replace('#/','')||'').trim();
-    var isHome=!key||!pages[key];
-    hero.style.display=isHome?'block':'none';
-    homeIntro.style.display=isHome?'block':'none';
-    mainEl.style.display=isHome?'none':'block';
+    if(!pages[key]) key='home';
     Object.values(pages).forEach(function(id){document.getElementById(id).classList.remove('active');});
-    document.querySelectorAll('.reveal').forEach(function(el){el.classList.remove('in');});
-    if(!isHome){document.getElementById(pages[key]).classList.add('active'); runReveals();}
-    document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#/'+key);});
+    document.getElementById(pages[key]).classList.add('active');
+    heroEl.style.display = (key==='home') ? 'flex' : 'none';
+    document.querySelectorAll('.chrome nav a').forEach(function(a){
+      a.classList.toggle('active', a.getAttribute('href')==='#/'+key);
+    });
     window.scrollTo(0,0);
-    if(isHome) resetHorizon();
+    revealInView();        // reveal whatever is already on screen for this page
+    updateChrome();
+    if(key==='home') onHeroScroll();
   }
   window.addEventListener('hashchange',route);
 
-  var heroEl=document.getElementById('hero');
-  var path=document.getElementById('horizonPath');
-  var DASH=2600;
-  var night=[0x2a,0x36,0x54], dawn=[0x6f,0x4c,0x59];
-  function mix(a,b,t){return a.map(function(v,i){return Math.round(v+(b[i]-v)*t);});}
-  function resetHorizon(){ if(path) path.style.strokeDashoffset=DASH; }
-  function onScroll(){
-    if(heroEl.style.display==='none') return;
-    // draw span = hero height + part of the intro, so the line develops
-    // over a real scroll distance instead of being complete at load
-    var span=(heroEl.offsetHeight + (homeIntro.offsetHeight*0.5))||1;
-    var scrolled=Math.max(0, -heroEl.getBoundingClientRect().top);
-    var prog=Math.min(1, scrolled/span);
-    var c=mix(night,dawn,Math.min(1,prog*1.15));
-    heroEl.style.setProperty('--sky','rgb('+c[0]+','+c[1]+','+c[2]+')');
-    if(path) path.style.strokeDashoffset=(DASH*(1-prog)).toFixed(0);
+  // chrome docks when you leave the hero (or on any non-home page)
+  var chrome=document.getElementById('chrome');
+  function updateChrome(){
+    var onHome = heroEl.style.display !== 'none';
+    var past = window.scrollY > (window.innerHeight*0.7);
+    chrome.classList.toggle('docked', !onHome || past);
   }
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-  window.addEventListener('scroll',function(){ if(!reduce) onScroll(); },{passive:true});
 
-  resetHorizon();
-  route();
-  if(!location.hash || location.hash==='#/'){ if(!reduce) onScroll(); }
+  // ---- hero scroll motion: parallax + fade + horizon draw + dawn deepen ----
+  function onHeroScroll(){
+    if(reduce || heroEl.style.display==='none') return;
+    var h = heroEl.offsetHeight || window.innerHeight;
+    var prog = Math.min(1, Math.max(0, window.scrollY / h));   // 0 at top, 1 when scrolled one hero
+    // parallax: sky drifts down slower, content lifts faster and fades
+    if(sky) sky.style.transform = 'translateY(' + (prog * 22) + '%)';
+    if(heroContent){
+      heroContent.style.transform = 'translateY(' + (prog * -70) + 'px)';
+      heroContent.style.opacity = String(Math.max(0, 1 - prog * 1.15));
+    }
+    // horizon draws itself as you enter, strongest in the first 60% of the scroll
+    if(horizon) horizon.style.setProperty('--draw', (HDASH * (1 - Math.min(1, prog*1.6))).toFixed(0));
+  }
+  window.addEventListener('scroll', function(){ onHeroScroll(); updateChrome(); }, {passive:true});
+
+  // ---- section reveals (IntersectionObserver, once each) ----
+  var revealEls = [];
+  function collectReveals(){ revealEls = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]')); }
+  function revealInView(){
+    if(reduce){ revealEls.forEach(function(el){el.classList.add('in');}); return; }
+    var vh = window.innerHeight;
+    revealEls.forEach(function(el){
+      if(el.classList.contains('in')) return;
+      var r = el.getBoundingClientRect();
+      if(r.top < vh*0.85 && r.bottom > 0) el.classList.add('in');
+    });
+  }
+  var io=null;
+  function setupObserver(){
+    if(reduce || !('IntersectionObserver' in window)){ revealInView(); return; }
+    io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:0.12, rootMargin:'0px 0px -8% 0px'});
+    revealEls.forEach(function(el){ io.observe(el); });
+  }
+
+  // ---- hero load reveal (orchestrated, once) ----
+  window.addEventListener('DOMContentLoaded',function(){
+    collectReveals();
+    route();
+    setupObserver();
+    var fades=document.querySelectorAll('.hero [data-fade]');
+    if(reduce){ fades.forEach(function(el){el.classList.add('in');}); return; }
+    fades.forEach(function(el,i){ setTimeout(function(){el.classList.add('in');}, 220+i*170); });
+  });
 </script>
 </body>
 </html>
